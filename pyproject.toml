@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trustmark-score"
+version = "0.1.0"
+description = "Reference scoring service for the Elephant Accountability Trustmark"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Elephant Accountability", email = "chris@eaccountability.org" }
+]
+keywords = ["trustmark", "evi", "agentic-commerce", "certification", "scoring"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "evi>=0.1.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://eaccountability.org"
+Trustmark = "https://eaccountability.org/trustmark"
+Source = "https://github.com/elephant-accountability/trustmark-score"
+Spec = "https://github.com/elephant-accountability/trustmark"
+Issues = "https://github.com/elephant-accountability/trustmark-score/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trustmark_score"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
